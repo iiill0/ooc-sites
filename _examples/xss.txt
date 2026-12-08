@@ -1,0 +1,3 @@
+<img src=x onerror="window.__pwned=1">
+제목: <script>window.__pwned=2</script>
+좌석: <b>굵게</b> | <i>x</i>

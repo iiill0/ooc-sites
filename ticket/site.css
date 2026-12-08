@@ -1,0 +1,19 @@
+/* 영화 티켓: 극장 커튼 바탕 */
+:root {
+  --page: #3a0d16;
+  --hero-ink: #fbeee4;
+  --hero-kicker: #ffd9a8;
+  --hero-chip: rgba(255, 255, 255, .08);
+  --hero-line: rgba(255, 217, 168, .4);
+  --btn: #c2413f;
+  --btn-deep: #9c2f31;
+  --notch: #4a121c;
+}
+body {
+  background:
+    radial-gradient(90% 50% at 50% 0%, rgba(255, 190, 120, .22), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.22) 0 14px, rgba(255,255,255,.035) 14px 30px, rgba(0,0,0,.12) 30px 44px),
+    linear-gradient(180deg, #5a1823, #2a0a10);
+  background-attachment: fixed;
+}
+.foot { color: #fbeee4; }

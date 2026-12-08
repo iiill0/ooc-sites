@@ -1,0 +1,19 @@
+/* 어디선가 온 엽서: 코르크 게시판 바탕 */
+:root {
+  --page: #e8c9a6;
+  --hero-ink: #3a2a1b;
+  --hero-kicker: #a0482e;
+  --hero-chip: rgba(255,250,240,.7);
+  --hero-line: rgba(160,72,46,.35);
+  --btn: #c4443b;
+  --btn-deep: #9e332c;
+  --chip: #f6e2cc;
+  --card-line: #e2c7a8;
+}
+body {
+  background:
+    radial-gradient(rgba(120,70,30,.18) 1.2px, transparent 1.6px) 0 0 / 9px 9px,
+    radial-gradient(rgba(255,240,220,.25) 1px, transparent 1.4px) 4px 5px / 11px 11px,
+    linear-gradient(180deg, #f1d7bd, #d9a982);
+  background-attachment: fixed;
+}

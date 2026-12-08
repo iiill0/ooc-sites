@@ -1,0 +1,19 @@
+/* 상사병 처방전: 진료실 타일 바탕 */
+:root {
+  --page: #d7efe9;
+  --hero-ink: #1f3432;
+  --hero-kicker: #1f7d72;
+  --hero-chip: rgba(255,255,255,.75);
+  --hero-line: rgba(42,157,143,.35);
+  --btn: #2a9d8f;
+  --btn-deep: #1f7d72;
+  --chip: #dcf1ec;
+  --card-line: #c3e3db;
+}
+body {
+  background:
+    linear-gradient(rgba(255,255,255,.55) 2px, transparent 2px) 0 0 / 36px 36px,
+    linear-gradient(90deg, rgba(255,255,255,.55) 2px, transparent 2px) 0 0 / 36px 36px,
+    linear-gradient(180deg, #e3f4f0, #b9e0d7);
+  background-attachment: fixed;
+}

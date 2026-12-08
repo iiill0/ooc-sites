@@ -1,0 +1,18 @@
+/* 믹스테이프: 밤 방 안, 보라 벽지 */
+:root {
+  --page: #2b2238;
+  --hero-ink: #f6ecdf;
+  --hero-kicker: #ffcf8a;
+  --hero-chip: rgba(255,255,255,.08);
+  --hero-line: rgba(255,207,138,.4);
+  --btn: #e2574c;
+  --btn-deep: #bf4036;
+}
+body {
+  background:
+    radial-gradient(70% 40% at 80% 0%, rgba(255, 170, 110, .25), transparent 70%),
+    radial-gradient(60% 40% at 0% 100%, rgba(120, 160, 255, .18), transparent 70%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, #3a2d4a, #1f1828);
+  background-attachment: fixed;
+}

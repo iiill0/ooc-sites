@@ -1,0 +1,18 @@
+/* 마음 도서관: 나무 책장 바탕 */
+:root {
+  --page: #5a3a28;
+  --hero-ink: #fbf1df;
+  --hero-kicker: #f3cf96;
+  --hero-chip: rgba(255,255,255,.08);
+  --hero-line: rgba(243,207,150,.4);
+  --btn: #7a3b2e;
+  --btn-deep: #5e2b20;
+}
+body {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 168px, rgba(0,0,0,.28) 168px 176px, rgba(255,220,170,.08) 176px 178px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.06) 0 3px, transparent 3px 41px),
+    linear-gradient(180deg, #7a4a33, #4a2b1d);
+  background-attachment: fixed;
+}
+.foot { color: #fbf1df; }

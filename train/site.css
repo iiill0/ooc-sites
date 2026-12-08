@@ -1,0 +1,20 @@
+/* 마음 승차권: 밤 기차역 승강장 */
+:root {
+  --page: #1f2431;
+  --hero-ink: #f4f1e8;
+  --hero-kicker: #ffc94a;
+  --hero-chip: rgba(255,255,255,.07);
+  --hero-line: rgba(255,201,74,.4);
+  --btn: #e0533d;
+  --btn-deep: #b8402e;
+}
+body {
+  background:
+    linear-gradient(180deg, transparent calc(100% - 46px), #e8c23a calc(100% - 46px), #e8c23a calc(100% - 30px), transparent calc(100% - 30px)),
+    radial-gradient(70% 40% at 50% 0%, rgba(255,201,74,.16), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, transparent 1px 64px),
+    linear-gradient(180deg, #2b3242, #161a24);
+  background-attachment: fixed;
+}
+.foot { color: #f4f1e8; }
+

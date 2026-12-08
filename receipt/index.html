@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#f7e8dc">
+<title>오늘의 영수증 — OOC 변환</title>
+<meta name="claude:search" content="캐릭터 채팅에 보낼 OOC 문구를 복사하고, 캐릭터의 답을 붙여넣으면 감열지 영수증 모양의 결과 카드로 바꿔 주는 페이지. 품목마다 사건이나 감정, 수량, 가격이 찍히고 합계, 한 줄 메모, 바코드, 아래쪽이 지그재그로 찢긴 영수증이 나온다. 따뜻한 피치색 모바일 화면.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <section id="stage" class="stage" data-paper="thermal" aria-label="영수증 프린터">
+    <div class="slot" aria-hidden="true"><span></span></div>
+
+    <div id="introClip" class="intro-clip">
+      <div class="intro-paper">
+        <p class="r-mark" aria-hidden="true">✦ ✦ ✦</p>
+        <h1 class="intro-title">오늘의 영수증</h1>
+        <p class="intro-sub">OOC 변환소 · 영업 중</p>
+        <div class="r-meta">
+          <span id="introDate"></span>
+          <span>No.0001</span>
+        </div>
+        <div class="r-rule" aria-hidden="true"></div>
+        <div class="r-head" aria-hidden="true"><span>이용 방법</span><span>수량</span><span>금액</span></div>
+        <ol class="intro-items">
+          <li class="r-item"><span>OOC 골라서 채팅에 보내기</span><span>1회</span><span>0원</span></li>
+          <li class="r-item"><span>캐릭터의 답 붙여넣기</span><span>1회</span><span>0원</span></li>
+          <li class="r-item r-gift"><span>그날의 설렘 한 장</span><span>1장</span><span>무료</span></li>
+        </ol>
+        <div class="r-rule" aria-hidden="true"></div>
+        <div class="r-total"><span>합계</span><span>0원</span></div>
+        <div class="r-rule r-rule-double" aria-hidden="true"></div>
+        <p class="intro-note">* 입력한 내용은 이 브라우저에만 남아요.<br>* 서버로 아무것도 보내지 않아요.</p>
+        <div class="r-barcode">
+          <svg id="introBarcode" viewBox="0 0 200 48" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
+      </div>
+    </div>
+
+    <div id="receiptWrap" class="receipt-wrap" hidden>
+      <article id="receipt" class="receipt" aria-label="영수증" aria-live="polite">
+        <p class="r-mark" aria-hidden="true">✦ ✦ ✦</p>
+        <h2 id="rStore" class="r-store"></h2>
+        <p id="rDate" class="r-date"></p>
+        <div class="r-meta">
+          <span>손님 1명</span>
+          <span id="rNo"></span>
+        </div>
+        <div class="r-rule" aria-hidden="true"></div>
+        <div class="r-head" aria-hidden="true"><span>품목</span><span>수량</span><span>금액</span></div>
+        <ul id="rItems" class="r-items"></ul>
+        <div class="r-rule" aria-hidden="true"></div>
+        <div class="r-sum">
+          <div class="r-total"><span>합계</span><span id="rTotal"></span></div>
+          <div class="r-rule r-rule-double" aria-hidden="true"></div>
+          <p class="r-memo-label">MEMO</p>
+          <p id="rMemo" class="r-memo"></p>
+          <div id="rStamp" class="r-stamp" aria-hidden="true"><span id="rStampTop">설렘</span><span>결제 완료</span></div>
+        </div>
+        <div id="rCoupon" class="r-coupon" hidden>
+          <p class="r-coupon-label"><span aria-hidden="true">✂</span> 다음 방문 쿠폰</p>
+          <p id="rCouponText" class="r-coupon-text"></p>
+        </div>
+        <div class="r-barcode">
+          <svg id="rBarcode" viewBox="0 0 200 48" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <p id="rCode" class="r-code"></p>
+        </div>
+        <p class="r-thanks">오늘도 고마웠어요 · 또 들러 주세요</p>
+      </article>
+    </div>
+    <div class="papers" role="radiogroup" aria-label="영수증 종이">
+      <span class="papers-label">종이</span>
+      <button type="button" role="radio" data-paper="thermal" aria-checked="true" title="감열지"><i></i><span>감열지</span></button>
+      <button type="button" role="radio" data-paper="pink" aria-checked="false" title="분홍"><i></i><span>분홍</span></button>
+      <button type="button" role="radio" data-paper="kraft" aria-checked="false" title="크라프트"><i></i><span>크라프트</span></button>
+      <button type="button" role="radio" data-paper="night" aria-checked="false" title="밤"><i></i><span>밤</span></button>
+    </div>
+    <div id="afterActions" class="row row-center" hidden>
+      <button id="saveBtn" class="btn btn-main" type="button">PNG로 저장</button>
+      <button id="againBtn" class="btn btn-ghost" type="button">새 영수증 뽑기</button>
+    </div>
+  </section>
+
+  <div class="panel">
+    <section class="card" aria-labelledby="s2">
+      <h2 id="s2"><span class="num">1</span>OOC 복사해서 보내기<span class="h-dots" aria-hidden="true"></span></h2>
+      <div class="mode" role="radiogroup" aria-label="영수증 기간">
+        <button type="button" role="radio" data-mode="today" aria-checked="true">오늘 하루</button>
+        <button type="button" role="radio" data-mode="year" aria-checked="false">1년</button>
+      </div>
+      <pre id="oocText" class="ooc" tabindex="0"></pre>
+      <div class="row">
+        <button id="copyOoc" class="btn btn-main" type="button">OOC 복사하기</button>
+        <span id="oocCount" class="count" aria-live="polite"></span>
+      </div>
+      <p class="hint">{{char}}·{{user}}는 채팅 플랫폼이 캐릭터와 내 이름으로 바꿔 줘요.</p>
+    </section>
+
+    <section class="card" aria-labelledby="s3">
+      <h2 id="s3"><span class="num">2</span>캐릭터의 답 붙여넣기<span class="h-dots" aria-hidden="true"></span></h2>
+      <label for="reply" class="sr-only">캐릭터의 답</label>
+      <textarea id="reply" rows="8" placeholder="캐릭터가 보낸 답을 통째로 붙여넣으세요. 지문(*행동*)이 섞여 있어도 괜찮아요."></textarea>
+      <div class="row">
+        <button id="printBtn" class="btn btn-main" type="button">영수증 뽑기</button>
+        <button id="clearBtn" class="btn btn-ghost" type="button">붙여넣은 답 지우기</button>
+      </div>
+      <div id="notice" class="notice" aria-live="polite" hidden>
+        <p id="noticeTitle" class="notice-title"></p>
+        <ul id="noticeList"></ul>
+        <pre id="retryText" class="ooc ooc-small" tabindex="0"></pre>
+        <button id="copyRetry" class="btn btn-main" type="button">다시 보낼 OOC 복사</button>
+      </div>
+    </section>
+
+    <section class="card archive" aria-labelledby="s4">
+      <h2 id="s4"><span class="num">3</span>보관함<span class="h-dots" aria-hidden="true"></span><span id="archiveCount" class="count"></span></h2>
+      <p id="archiveEmpty" class="hint">뽑은 영수증이 여기에 자동으로 모여요. 이 브라우저에만 저장돼요.</p>
+      <ul id="archiveList" class="archive-list"></ul>
+      <div class="row" id="archiveTools" hidden>
+        <button id="archiveClear" class="btn btn-ghost" type="button">보관함 비우기</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>서버로 아무것도 보내지 않아요. 이 페이지는 브라우저 안에서만 동작합니다.</p>
+    </footer>
+  </div>
+</main>
+<div id="pngModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="pngTitle" hidden>
+  <div class="modal-box">
+    <p id="pngTitle" class="modal-title">영수증 이미지</p>
+    <p class="modal-hint">폰은 이미지를 길게 눌러 저장, PC는 아래 버튼이나 우클릭으로 저장하세요.</p>
+    <div class="modal-img"><img id="pngImg" alt="영수증 PNG 미리보기"></div>
+    <div class="row">
+      <a id="pngLink" class="btn btn-main btn-link" href="#" download>파일로 받기</a>
+      <button id="pngClose" class="btn btn-ghost" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

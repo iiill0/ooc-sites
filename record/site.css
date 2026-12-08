@@ -1,0 +1,19 @@
+/* 청춘 기록부: 교무실 책상, 모눈 바탕 */
+:root {
+  --page: #e7ebf2;
+  --hero-ink: #23252b;
+  --hero-kicker: #2b4a8b;
+  --hero-chip: rgba(255,255,255,.7);
+  --hero-line: rgba(43,74,139,.3);
+  --btn: #2b4a8b;
+  --btn-deep: #1f3870;
+  --chip: #e3e8f2;
+  --card-line: #d6dcea;
+}
+body {
+  background:
+    linear-gradient(rgba(43,74,139,.07) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, rgba(43,74,139,.07) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(180deg, #f1f4f9, #d9dfea);
+  background-attachment: fixed;
+}

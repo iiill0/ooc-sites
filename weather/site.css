@@ -1,0 +1,19 @@
+/* 마음 일기예보: 맑은 하늘에서 노을로 */
+:root {
+  --page: #bfe0ff;
+  --hero-ink: #1e3354;
+  --hero-kicker: #2b5fb8;
+  --hero-chip: rgba(255,255,255,.6);
+  --hero-line: rgba(43,95,184,.3);
+  --btn: #3d7be0;
+  --btn-deep: #2b5fb8;
+  --chip: #e3ecfa;
+  --card-line: #d6e2f4;
+}
+body {
+  background:
+    radial-gradient(40% 24% at 85% 6%, rgba(255,255,255,.9), transparent 70%),
+    radial-gradient(30% 16% at 10% 18%, rgba(255,255,255,.7), transparent 70%),
+    linear-gradient(180deg, #8ec5ff 0%, #cfe6ff 45%, #ffe2cf 100%);
+  background-attachment: fixed;
+}
